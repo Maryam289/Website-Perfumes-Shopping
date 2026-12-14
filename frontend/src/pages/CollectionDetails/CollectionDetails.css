@@ -316,6 +316,203 @@
     color: #555;
 }
 
+
+/* Collection rating summary */
+.collection-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0 20px;
+    flex-wrap: wrap;
+    color: #676767;
+    font-size: 14px;
+}
+
+.collection-rating-stars,
+.collection-review-stars {
+    color: #e6a400;
+    letter-spacing: 2px;
+    font-size: 19px;
+}
+
+.collection-rating-summary strong {
+    color: #333;
+}
+
+/* Reviews section */
+.collection-reviews-section {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid #eee;
+}
+
+.collection-reviews-loading,
+.collection-no-reviews {
+    text-align: center;
+    color: #676767;
+    margin: 25px 0;
+}
+
+.collection-reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.collection-review-card {
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.collection-review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.collection-review-header strong {
+    color: #333;
+}
+
+.collection-review-card p {
+    color: #676767;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.collection-review-card small {
+    color: #999;
+}
+
+/* Add review form */
+.collection-add-review-section {
+    max-width: 700px;
+    margin: 40px auto 0;
+    scroll-margin-top: 100px;
+}
+
+.collection-add-review-section h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.collection-add-review-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.collection-add-review-section label {
+    font-weight: 600;
+    color: #333;
+}
+
+.collection-review-star-picker {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.collection-review-star-picker button {
+    border: none;
+    background: transparent;
+    color: #ccc;
+    font-size: 32px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.collection-review-star-picker button.selected {
+    color: #e6a400;
+}
+
+.collection-add-review-section textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.collection-add-review-section textarea:focus {
+    border-color: tomato;
+}
+
+.collection-submit-review-button {
+    width: fit-content;
+    border: none;
+    background: tomato;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.collection-submit-review-button:hover {
+    opacity: 0.85;
+}
+
+.collection-submit-review-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.collection-review-message {
+    color: #b34a36;
+    line-height: 1.5;
+}
+
+/* Login message */
+.collection-login-review-note {
+    background: #fff3e8;
+    border: 1px solid #e8c5a5;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0 20px;
+}
+
+.collection-login-review-note p {
+    color: #70451f;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.collection-login-review-note button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.collection-login-review-note button:hover {
+    background: #444;
+}
+
+.collection-existing-review-note {
+    background: #edf7ed;
+    color: #28652c;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 12px 0 18px;
+    line-height: 1.5;
+}
+
+
+
+
 @media (max-width: 900px) {
     .collection-products {
         grid-template-columns: repeat(2, 1fr);
@@ -331,5 +528,19 @@
 
     .collection-product-image-container {
         height: 300px;
+    }
+
+    .collection-reviews-section {
+        margin-top: 50px;
+        padding-top: 25px;
+    }
+
+    .collection-review-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .collection-add-review-section h3 {
+        font-size: 20px;
     }
 }

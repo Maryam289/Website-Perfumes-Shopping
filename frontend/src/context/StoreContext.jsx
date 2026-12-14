@@ -146,10 +146,10 @@ const StoreContextProvider = (props) => {
                     }
 
                     if (product.productType === "collection" && !size) {
-                        cleanedCart[cartKey] = prevCart;
+                        cleanedCart[cartKey] = prevCart[cartKey];
                     }
 
-                    if (product.productType === "perfume" && size && product.size?.some((sizeItem) => 
+                    if (product.productType === "perfume" && size && product.sizes?.some((sizeItem) => 
                         sizeItem.size === size)) {
                         cleanedCart[cartKey] = prevCart[cartKey];
                     }

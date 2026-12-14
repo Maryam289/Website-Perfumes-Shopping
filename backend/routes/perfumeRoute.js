@@ -1,6 +1,8 @@
 import express from "express"
 import { addPerfume, listPerfume, removePerfume, removePerfumeSize, updatePerfume } from "../controllers/perfumeController.js"
 import multer from "multer"
+import { addOrUpdateRating, getProductReviews } from "../controllers/ratingController.js";
+import authMiddleware from "../middleware/auth.js";
 
 const perfumeRouter = express.Router();
 
@@ -30,6 +32,8 @@ perfumeRouter.put(
         { name: "itemImage3", maxCount: 1 },
     ]), updatePerfume);
 
+perfumeRouter.post("/rate", authMiddleware, addOrUpdateRating);
+perfumeRouter.get("/reviews/:productId", getProductReviews);
 
 export default perfumeRouter;
 

@@ -4,7 +4,7 @@ import { assets } from '../../assets/assets'
 import { StoreContext } from '../../context/StoreContext'
 import { useNavigate } from 'react-router-dom'
 
-const PerfumeItem = ({ productType, sizes = [], collectionItems = [], id, name, price, description, image}) => {
+const PerfumeItem = ({ productType, sizes = [], collectionItems = [], id, name, price, description, image, rating = 0, numReviews = 0}) => {
 
   const{cartItems, addToCart, removeFromCart, url, getCartKey} = useContext(StoreContext);
   const navigate = useNavigate();
@@ -38,16 +38,18 @@ const PerfumeItem = ({ productType, sizes = [], collectionItems = [], id, name, 
    };
 
    // Collection click
-   const handleCollectionClick = () => {
+   const handleProductClick = () => {
     if (productType === "collection") {
       navigate(`/collection/${id}`)
+    } else {
+      navigate(`/perfume/${id}`)
     }
    }
 
   return (
     <div className='perfume-item'>
         <div className="perfume-item-img-container">
-            <img className='perfume-item-image' src={image.url} alt={name} onClick={handleCollectionClick} style={{cursor: productType === "collection" ? "pointer" : "default"}} />
+            <img className='perfume-item-image' src={image.url} alt={name} onClick={handleProductClick} style={{cursor: productType === "collection" ? "pointer" : "default"}} />
             {/* cart button */}
             {quantity === 0 ? (
               <img className='add' onClick={handleAddToCart} src={assets.add_icon_white} alt="Add to cart"/>) : (
@@ -58,10 +60,21 @@ const PerfumeItem = ({ productType, sizes = [], collectionItems = [], id, name, 
                 </div>
               )}
         </div>
-        <div className="perfume-item-info" onClick={handleCollectionClick} style={{cursor: productType === "collection" ? "pointer" : "default"}}>
+        <div className="perfume-item-info" onClick={handleProductClick} style={{cursor: productType === "collection" ? "pointer" : "default"}}>
             <div className="perfume-item-name-rating">
-                <p>{name}</p>
-                <img src={assets.rating_starts} alt="" />
+                <p onClick={handleProductClick} style={{cursor: 'pointer'}}>{name}</p>
+                <div className="perfume-rating">
+                  <span className="rating-stars">
+                    {"★".repeat(Math.round(rating))}
+                    {"☆".repeat(5 - Math.round(rating))}
+                  </span>
+                  <span className="rating-number">
+                    {Number(rating).toFixed(1)}
+                  </span>
+                  <span className="rating-count">
+                    ({numReviews} reviews)
+                  </span>
+                </div>
             </div>
             <p className="perfume-item-desc">{description}</p>
             {productType === "collection" && (

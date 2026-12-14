@@ -38,7 +38,14 @@ const perfumeSchema = new mongoose.Schema({
     }},
     gender:{type: String, enum:["Men", "Women", "Both"], required: true},
     season:{type: String, enum:["-" ,"Summer", "Winter"], default:"-"},
-    price: {type: Number, default: 0, min: 0}
+    price: {type: Number, default: 0, min: 0},
+    rating: {type: Number, default: 0},
+    numReviews: {type: Number, default: 0},
+    reviews: [{userId: {type: mongoose.Schema.Types.ObjectId, ref: "user", required: true},
+                name: String,
+                rating: {type:Number, min: 1, max: 5, required: true},
+                comment: {type: String, default: ""},
+                createdAt: {type: Date, default: Date.now}}]
     }, {timestamps: true});
 
 

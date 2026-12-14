@@ -84,6 +84,8 @@ const PerfumeDisplay = ({category, search, title}) => {
                 image={item.image}
                 gender={item.gender}
                 season={item.season}
+                rating={item.rating || 0}
+                numReviews={item.numReviews || 0}
               />
             ))
           ) : (

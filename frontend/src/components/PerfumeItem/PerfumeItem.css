@@ -140,4 +140,24 @@
     font-size: 13px;
 }
 
+.perfume-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.rating-stars {
+    color: #e5a000;
+    letter-spacing: 1px;
+}
+
+.rating-number{
+    font-weight: 600;
+}
+
+.rating-count {
+    color:#888;
+    font-size: 12px;
+}
 
